@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c68">
+<title>Aarambh Online Services</title>
+<style>
+:root{--navy:#123c68;--blue:#1f6fb2;--bg:#f3f6fa;--ink:#172536;--muted:#617184;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#123c68,#1e6095);color:white;padding:28px 18px 34px}
+.wrap{max-width:850px;margin:auto}.top{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px}
+h1{font-size:25px;margin:0;letter-spacing:.5px}header p{margin:8px 0 0;color:#e1edf8}
+main{max-width:850px;margin:-16px auto 40px;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 28px #183b5b0b}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}select,input,textarea{font:inherit;border:1px solid #cbd6e2;border-radius:10px;padding:11px;background:white;max-width:100%}
+h2{font-size:19px;margin:0 0 14px}.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.service{border:1px solid var(--line);border-radius:14px;padding:16px}.service .ico{font-size:26px}.service h3{margin:8px 0 4px;font-size:17px}.service p{margin:0;color:var(--muted);font-size:13px;min-height:34px}.price{font-size:21px;font-weight:700;margin:12px 0;color:var(--navy)}
+button,.pay{border:0;border-radius:10px;padding:12px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;width:100%}
+.secondary{background:#edf4fb;color:var(--navy);border:1px solid #d7e5f3}
+.note{font-size:13px;color:var(--muted);line-height:1.55}.hidden{display:none}.formgrid{display:grid;gap:11px;margin-top:14px}.formgrid label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.notice{background:#fff8e8;border:1px solid #f1dfb2;border-radius:12px;padding:13px;font-size:13px;line-height:1.5;margin-top:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:520px){.toolbar{align-items:flex-start;flex-direction:column}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top"><div class="logo">आ</div><div><h1>AARAMBH ONLINE SERVICES</h1><p id="tagline">आपली डिजिटल सेवा, आपल्या मोबाईलवर!</p></div></div></div></header>
+<main>
+<section class="panel">
+<div class="toolbar">
+<strong id="chooseLang">भाषा निवडा / भाषा चुनें / Choose language</strong>
+<select id="lang" aria-label="Language"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select>
+</div>
+<h2 id="heading">आमच्या सेवा</h2>
+<div class="services">
+<article class="service"><div class="ico">💳</div><h3 id="panTitle">PAN Card Service</h3><p id="panDesc">PAN कार्ड अर्जासाठी सहाय्य</p><div class="price">₹150</div><button onclick="selectService('pan')">सेवा निवडा</button></article>
+<article class="service"><div class="ico">📄</div><h3 id="incomeTitle">Income Certificate</h3><p id="incomeDesc">उत्पन्न प्रमाणपत्र अर्जासाठी सहाय्य</p><div class="price">₹100</div><button onclick="selectService('income')">सेवा निवडा</button></article>
+<article class="service"><div class="ico">📑</div><h3 id="casteTitle">Caste Certificate</h3><p id="casteDesc">जात प्रमाणपत्र अर्जासाठी सहाय्य</p><div class="price">₹100</div><button onclick="selectService('caste')">सेवा निवडा</button></article>
+</div>
+<div id="order" class="hidden" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+<h2 id="orderTitle">सेवेची विनंती</h2>
+<p id="selected" class="note"></p>
+<div class="formgrid">
+<label><span id="nameLabel">पूर्ण नाव</span><input id="customerName" autocomplete="name" required></label>
+<label><span id="mobileLabel">मोबाईल नंबर</span><input id="mobile" inputmode="numeric" maxlength="10" required></label>
+<label><span id="detailLabel">अतिरिक्त माहिती (ऐच्छिक)</span><textarea id="details" rows="3"></textarea></label>
+</div>
+<p class="note" id="privacy">कृपया येथे आधार क्रमांक, OTP, बँक तपशील किंवा इतर संवेदनशील माहिती लिहू नका.</p>
+<a id="payLink" class="pay" href="#">UPI द्वारे पेमेंट करा</a>
+<p class="note" id="afterPay">पेमेंट केल्यानंतर UPI अॅपमधील व्यवहार क्रमांक (UTR) जतन करा आणि सेवा केंद्राशी संपर्क साधा. या नमुना वेबसाइटमध्ये पेमेंटची स्वयंचलित पडताळणी उपलब्ध नाही.</p>
+<button class="secondary" onclick="copyOrder()" id="copyBtn">ऑर्डर तपशील कॉपी करा</button>
+</div>
+<div class="notice" id="legal">ही वेबसाइट अर्ज-सहाय्य सेवा दर्शवते. प्रमाणपत्रे संबंधित सरकारी विभागाच्या मंजुरीनंतरच मिळतात. पेमेंट केल्याने प्रमाणपत्र आपोआप मंजूर किंवा तयार होत नाही.</div>
+</section>
+<footer>© <span id="year"></span> Aarambh Online Services</footer>
+</main>
+<script>
+const texts={
+mr:{tag:'आपली डिजिटल सेवा, आपल्या मोबाईलवर!',heading:'आमच्या सेवा',panD:'PAN कार्ड अर्जासाठी सहाय्य',incD:'उत्पन्न प्रमाणपत्र अर्जासाठी सहाय्य',casD:'जात प्रमाणपत्र अर्जासाठी सहाय्य',choose:'सेवा निवडा',order:'सेवेची विनंती',name:'पूर्ण नाव',mobile:'मोबाईल नंबर',details:'अतिरिक्त माहिती (ऐच्छिक)',privacy:'कृपया येथे आधार क्रमांक, OTP, बँक तपशील किंवा इतर संवेदनशील माहिती लिहू नका.',pay:'UPI द्वारे पेमेंट करा',after:'पेमेंट केल्यानंतर UPI अॅपमधील व्यवहार क्रमांक (UTR) जतन करा आणि सेवा केंद्राशी संपर्क साधा. या नमुना वेबसाइटमध्ये पेमेंटची स्वयंचलित पडताळणी उपलब्ध नाही.',copy:'ऑर्डर तपशील कॉपी करा',legal:'ही वेबसाइट अर्ज-सहाय्य सेवा दर्शवते. प्रमाणपत्रे संबंधित सरकारी विभागाच्या मंजुरीनंतरच मिळतात. पेमेंट केल्याने प्रमाणपत्र आपोआप मंजूर किंवा तयार होत नाही.',button:'सेवा निवडा'},
+hi:{tag:'आपकी डिजिटल सेवा, आपके मोबाइल पर!',heading:'हमारी सेवाएँ',panD:'PAN कार्ड आवेदन में सहायता',incD:'आय प्रमाणपत्र आवेदन में सहायता',casD:'जाति प्रमाणपत्र आवेदन में सहायता',choose:'सेवा चुनें',order:'सेवा अनुरोध',name:'पूरा नाम',mobile:'मोबाइल नंबर',details:'अतिरिक्त जानकारी (वैकल्पिक)',privacy:'यहाँ आधार नंबर, OTP, बैंक विवरण या अन्य संवेदनशील जानकारी न लिखें।',pay:'UPI से भुगतान करें',after:'भुगतान के बाद UPI ऐप का ट्रांजैक्शन नंबर (UTR) सुरक्षित रखें और सेवा केंद्र से संपर्क करें। इस नमूना वेबसाइट में भुगतान का स्वचालित सत्यापन उपलब्ध नहीं है।',copy:'ऑर्डर विवरण कॉपी करें',legal:'यह वेबसाइट आवेदन-सहायता सेवा दिखाती है। प्रमाणपत्र संबंधित सरकारी विभाग की मंजूरी के बाद ही मिलते हैं। भुगतान करने से प्रमाणपत्र अपने-आप मंजूर या जारी नहीं होता।',button:'सेवा चुनें'},
+en:{tag:'Digital services, right on your mobile!',heading:'Our Services',panD:'Assistance with PAN card applications',incD:'Assistance with income certificate applications',casD:'Assistance with caste certificate applications',choose:'Choose a service',order:'Service request',name:'Full name',mobile:'Mobile number',details:'Additional details (optional)',privacy:'Do not enter Aadhaar numbers, OTPs, bank details, or other sensitive information here.',pay:'Pay using UPI',after:'After paying, save the transaction reference (UTR) from your UPI app and contact the service centre. Automatic payment verification is not enabled in this sample website.',copy:'Copy order details',legal:'This website represents an application-assistance service. Certificates are issued only after approval by the relevant government department. Payment does not automatically approve or issue a certificate.',button:'Select service'}
+};
+let current='pan', currentLang='mr';
+const service={pan:{title:'PAN Card Service',price:150},income:{title:'Income Certificate',price:100},caste:{title:'Caste Certificate',price:100}};
+function setLang(){currentLang=document.getElementById('lang').value;let t=texts[currentLang];document.getElementById('tagline').textContent=t.tag;document.getElementById('heading').textContent=t.heading;document.getElementById('chooseLang').textContent=currentLang==='mr'?'भाषा निवडा / भाषा चुनें / Choose language':currentLang==='hi'?'भाषा चुनें / भाषा निवडा / Choose language':'Choose language / भाषा निवडा / भाषा चुनें';document.getElementById('panDesc').textContent=t.panD;document.getElementById('incomeDesc').textContent=t.incD;document.getElementById('casteDesc').textContent=t.casD;['pan','income','caste'].forEach(k=>document.querySelectorAll('button[onclick="selectService(\\''+k+'\\')"]').forEach(b=>b.textContent=t.button));document.getElementById('orderTitle').textContent=t.order;document.getElementById('nameLabel').textContent=t.name;document.getElementById('mobileLabel').textContent=t.mobile;document.getElementById('detailLabel').textContent=t.details;document.getElementById('privacy').textContent=t.privacy;document.getElementById('payLink').textContent=t.pay;document.getElementById('afterPay').textContent=t.after;document.getElementById('copyBtn').textContent=t.copy;document.getElementById('legal').textContent=t.legal;if(!document.getElementById('order').classList.contains('hidden'))updateOrder();}
+function selectService(k){current=k;document.getElementById('order').classList.remove('hidden');updateOrder();document.getElementById('order').scrollIntoView({behavior:'smooth'});}
+function updateOrder(){let s=service[current],t=texts[currentLang];document.getElementById('selected').textContent=s.title+' — ₹'+s.price;let note=encodeURIComponent('Aarambh Online Services - '+s.title);document.getElementById('payLink').href='upi://pay?pa=ri2952851-2@okaxis&pn=Aarambh%20Online%20Services&am='+s.price+'&cu=INR&tn='+note;}
+function copyOrder(){let s=service[current];let value='Aarambh Online Services\nService: '+s.title+'\nFee: ₹'+s.price+'\nCustomer: '+document.getElementById('customerName').value+'\nMobile: '+document.getElementById('mobile').value+'\nDetails: '+document.getElementById('details').value+'\nUPI ID: ri2952851-2@okaxis';if(navigator.clipboard){navigator.clipboard.writeText(value).then(()=>alert('Order details copied.'));}else{alert(value);}}
+document.getElementById('lang').addEventListener('change',setLang);document.getElementById('year').textContent=new Date().getFullYear();setLang();
+</script>
+</body></html>
